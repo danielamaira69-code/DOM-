@@ -111,3 +111,18 @@ th {
 .boton button.secundario.gris:hover {
     background-color: #7F8C8D;
 }
+
+
+/* Reto 2: cuando los likes superan 10 */
+.aviso {
+    color: #E74C3C;
+    font-weight: bold;
+}
+
+.container.alto {
+    background-color: #FFF8E1;
+}
+
+.container.alto .numero h1 {
+    color: #E74C3C;
+}

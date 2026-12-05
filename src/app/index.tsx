@@ -49,16 +49,25 @@ export default function App() {
     setRegistros([]);
   };
 
+  // RETO 2: mas de 10 likes cambia colores (reactividad por estado)
+  const superaDiez = contador > 10;
+
   return (
     <SafeAreaView style={estilos.body}>
-      <View style={estilos.card}>
+      <View style={[estilos.card, superaDiez && estilos.cardAlto]}>
         <Text style={estilos.titulo}>Interactividad con el DOM</Text>
         <Text style={estilos.subtitulo}>
           Haz clic en el boton para incrementar el contador y registrar la hora
           exacta del evento en la tabla.
         </Text>
 
-        <Text style={estilos.counterBox}>{contador}</Text>
+        <Text style={[estilos.counterBox, superaDiez && estilos.counterAlto]}>
+          {contador}
+        </Text>
+
+        {superaDiez && (
+          <Text style={estilos.aviso}>Superaste los 10 likes!</Text>
+        )}
 
         {/* Boton disparador de eventos */}
         <TouchableOpacity style={estilos.btnClick} onPress={incrementarContador}>
@@ -124,6 +133,9 @@ const estilos = StyleSheet.create({
     shadowOffset: { width: 0, height: 6 },
     elevation: 6,
   },
+  cardAlto: {
+    backgroundColor: "#fff8e1",
+  },
   titulo: {
     fontSize: 24,
     fontWeight: "800",
@@ -141,6 +153,14 @@ const estilos = StyleSheet.create({
     fontWeight: "800",
     color: "#3498db",
     marginVertical: 12,
+  },
+  counterAlto: {
+    color: "#e74c3c",
+  },
+  aviso: {
+    color: "#e74c3c",
+    fontWeight: "700",
+    marginBottom: 8,
   },
   btnClick: {
     backgroundColor: "#2ecc71",

@@ -2,6 +2,8 @@
 const boton = document.getElementById('miBoton');
 const spanContador = document.getElementById('contador');
 const cuerpoTabla = document.getElementById('cuerpo-tabla');
+const botonRestar = document.getElementById('btnRestar');
+const botonReiniciar = document.getElementById('btnReiniciar');
 
 let contador = 0;
 
@@ -32,4 +34,19 @@ boton.addEventListener('click', () => {
 
     // La fila mas reciente va al inicio de la tabla
     cuerpoTabla.prepend(nuevaFila);
+});
+
+// Reto 1: restar un like y quitar el ultimo registro
+botonRestar.addEventListener('click', () => {
+    if (contador === 0) return;
+    contador--;
+    spanContador.textContent = contador;
+    cuerpoTabla.firstElementChild.remove();
+});
+
+// Reto 1: reiniciar a cero y limpiar la tabla
+botonReiniciar.addEventListener('click', () => {
+    contador = 0;
+    spanContador.textContent = contador;
+    cuerpoTabla.innerHTML = '';
 });

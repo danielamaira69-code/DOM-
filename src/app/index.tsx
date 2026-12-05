@@ -36,6 +36,19 @@ export default function App() {
     ]);
   };
 
+  // RETO 1: restar un like (y quitar el ultimo registro)
+  const restarContador = () => {
+    if (contador === 0) return;
+    setContador(contador - 1);
+    setRegistros(registros.slice(1));
+  };
+
+  // RETO 1: reiniciar a cero
+  const reiniciarContador = () => {
+    setContador(0);
+    setRegistros([]);
+  };
+
   return (
     <SafeAreaView style={estilos.body}>
       <View style={estilos.card}>
@@ -51,6 +64,21 @@ export default function App() {
         <TouchableOpacity style={estilos.btnClick} onPress={incrementarContador}>
           <Text style={estilos.btnText}>¡Haz Clic Aquí!</Text>
         </TouchableOpacity>
+
+        <View style={estilos.filaBotones}>
+          <TouchableOpacity
+            style={[estilos.btnSecundario, estilos.btnRestar]}
+            onPress={restarContador}
+          >
+            <Text style={estilos.btnTextSmall}>Restar Like</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[estilos.btnSecundario, estilos.btnReiniciar]}
+            onPress={reiniciarContador}
+          >
+            <Text style={estilos.btnTextSmall}>Reiniciar</Text>
+          </TouchableOpacity>
+        </View>
 
         {/* Tabla de registros */}
         <View style={estilos.tableContainer}>
@@ -128,6 +156,27 @@ const estilos = StyleSheet.create({
   btnText: {
     color: "#ffffff",
     fontSize: 16,
+    fontWeight: "700",
+  },
+  filaBotones: {
+    flexDirection: "row",
+    gap: 10,
+    marginTop: 12,
+  },
+  btnSecundario: {
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    borderRadius: 8,
+  },
+  btnRestar: {
+    backgroundColor: "#e67e22",
+  },
+  btnReiniciar: {
+    backgroundColor: "#95a5a6",
+  },
+  btnTextSmall: {
+    color: "#ffffff",
+    fontSize: 14,
     fontWeight: "700",
   },
   tableContainer: {

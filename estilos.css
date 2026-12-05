@@ -85,3 +85,29 @@ th {
     background-color: #f8f9fa;
     color: #333;
 }
+
+/* Reto 1: botones secundarios */
+.boton {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.boton button.secundario {
+    background-color: #E67E22;
+    box-shadow: 0 4px 12px rgba(230, 126, 34, 0.3);
+}
+
+.boton button.secundario:hover {
+    background-color: #D35400;
+}
+
+.boton button.secundario.gris {
+    background-color: #95A5A6;
+    box-shadow: 0 4px 12px rgba(149, 165, 166, 0.3);
+}
+
+.boton button.secundario.gris:hover {
+    background-color: #7F8C8D;
+}

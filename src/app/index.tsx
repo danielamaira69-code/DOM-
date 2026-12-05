@@ -40,6 +40,10 @@ export default function App() {
     <SafeAreaView style={estilos.body}>
       <View style={estilos.card}>
         <Text style={estilos.titulo}>Interactividad con el DOM</Text>
+        <Text style={estilos.subtitulo}>
+          Haz clic en el boton para incrementar el contador y registrar la hora
+          exacta del evento en la tabla.
+        </Text>
 
         <Text style={estilos.counterBox}>{contador}</Text>
 
@@ -77,6 +81,7 @@ export default function App() {
 const estilos = StyleSheet.create({
   body: {
     flex: 1,
+    backgroundColor: "#f4f7f6",
     justifyContent: "center",
     padding: 16,
   },
@@ -84,15 +89,29 @@ const estilos = StyleSheet.create({
     borderRadius: 16,
     padding: 24,
     alignItems: "center",
+    backgroundColor: "#ffffff",
+    shadowColor: "#000",
+    shadowOpacity: 0.1,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 6,
   },
   titulo: {
     fontSize: 24,
     fontWeight: "800",
+    color: "#2c3e50",
     textAlign: "center",
+  },
+  subtitulo: {
+    fontSize: 14,
+    color: "#555",
+    textAlign: "center",
+    marginTop: 8,
   },
   counterBox: {
     fontSize: 64,
     fontWeight: "800",
+    color: "#3498db",
     marginVertical: 12,
   },
   btnClick: {
@@ -100,6 +119,11 @@ const estilos = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 28,
     borderRadius: 8,
+    elevation: 4,
+    shadowColor: "#000",
+    shadowOpacity: 0.15,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 3 },
   },
   btnText: {
     color: "#ffffff",

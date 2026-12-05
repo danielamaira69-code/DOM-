@@ -19,14 +19,17 @@ boton.addEventListener('click', () => {
     contador++;
     spanContador.textContent = contador;
 
-    const horaExacta = obtenerHora();
-
+    // Crear dinamicamente la fila (tr) y sus celdas (td)
     const nuevaFila = document.createElement('tr');
+    const celdaNumero = document.createElement('td');
+    const celdaHora = document.createElement('td');
 
-    nuevaFila.innerHTML = `
-        <td>${contador}</td>
-        <td>${horaExacta}</td>
-    `;
+    celdaNumero.textContent = contador;
+    celdaHora.textContent = obtenerHora();
 
-    cuerpoTabla.insertBefore(nuevaFila, cuerpoTabla.firstChild);
+    nuevaFila.appendChild(celdaNumero);
+    nuevaFila.appendChild(celdaHora);
+
+    // La fila mas reciente va al inicio de la tabla
+    cuerpoTabla.prepend(nuevaFila);
 });
